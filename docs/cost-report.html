@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly sub-account cost report | Lumenforge</title>
+<meta name="description" content="CSV with one row per sub-account per SKU, downloaded from the console after month close.">
+<meta property="og:title" content="Monthly sub-account cost report | Lumenforge">
+<meta property="og:description" content="CSV with one row per sub-account per SKU, downloaded from the console after month close.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#0d9488;--primary-dark:#115e59;--accent:#a3e635;--ink:#0b1220;--hero-from:#042f2e;--hero-to:#0f766e;--font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/gpu-instances.html">Nova 141 GB instances are now available in eu-north-1 <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Lumenforge home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 29,27 3,27" fill="var(--primary)"/><polygon points="16,11 23,24 9,24" fill="var(--accent)"/></svg><span class="wordmark">Lumenforge</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Talk to sales</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Lumenforge Partner API</a></p><h1>Monthly sub-account cost report</h1><p class="lead-dark">CSV with one row per sub-account per SKU, downloaded from the console after month close.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="sub-accounts.html">Sub-accounts</a><a href="spend-limits.html">Spend limits</a><a href="catalog.html">Catalog</a><a href="usage.html">Usage</a><a href="invoices.html">Invoices</a><a href="cost-report.html" class="active">Monthly sub-account cost report</a><a class="docs-md" href="lumenforge-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>The sub-account cost report is the only source of cost per sub-account. It is a CSV file with <strong>one row per sub-account per SKU</strong> for one calendar month, at your price. Download it from the partner console in Billing → Reports → Sub-account cost report. The report is not available through the API, by email or by SFTP.</p>
+<h3>Availability</h3>
+<ul><li>The report for a month is available after month close, on the 3rd day of the following month, together with the invoice. Organisation owners and users with the <code>billing</code> role are emailed when it is ready.</li><li>Reports are kept for 24 months.</li><li>If an invoice is corrected, a new version of the report is published and <code>report_version</code> is increased; the new version replaces the old one.</li><li>File name: <code>lumenforge_cost_report_&lt;organization_id&gt;_&lt;YYYY-MM&gt;_v&lt;report_version&gt;.csv</code>, for example <code>lumenforge_cost_report_org_7HQ2M_2026-10_v1.csv</code>.</li></ul>
+<h3>Format</h3>
+<p>UTF-8 without byte order mark, comma-separated as defined in RFC 4180, header row first, LF line endings, decimal point <code>.</code>. Usage in the organisation&#x27;s own projects (outside any sub-account) appears with an empty <code>sub_account_id</code> and the name <code>Organisation projects</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Column</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>1</td><td><code>period</code></td><td>string</td><td>Month, <code>YYYY-MM</code></td></tr><tr><td>2</td><td><code>period_start</code></td><td>date</td><td>First day of the month</td></tr><tr><td>3</td><td><code>period_end</code></td><td>date</td><td>Last day of the month</td></tr><tr><td>4</td><td><code>organization_id</code></td><td>string</td><td>Your organisation ID</td></tr><tr><td>5</td><td><code>sub_account_id</code></td><td>string</td><td>Sub-account ID; empty for the organisation&#x27;s own projects</td></tr><tr><td>6</td><td><code>external_reference</code></td><td>string</td><td>The sub-account&#x27;s <code>external_reference</code>; empty if none was set</td></tr><tr><td>7</td><td><code>sub_account_name</code></td><td>string</td><td>Sub-account name at month close</td></tr><tr><td>8</td><td><code>sku</code></td><td>string</td><td>SKU (see Catalog)</td></tr><tr><td>9</td><td><code>sku_description</code></td><td>string</td><td>SKU name</td></tr><tr><td>10</td><td><code>quantity</code></td><td>decimal(18,6)</td><td>Quantity in <code>unit</code>, summed over the month</td></tr><tr><td>11</td><td><code>unit</code></td><td>enum</td><td><code>gpu_hour</code>, <code>gb_month</code> or <code>gb</code></td></tr><tr><td>12</td><td><code>unit_price</code></td><td>decimal(18,6)</td><td>Your price: list price less partner discount</td></tr><tr><td>13</td><td><code>amount</code></td><td>decimal(18,2)</td><td><code>quantity</code> x <code>unit_price</code>, rounded to 2 decimals</td></tr><tr><td>14</td><td><code>currency</code></td><td>string</td><td>Organisation currency, ISO 4217</td></tr><tr><td>15</td><td><code>report_version</code></td><td>integer</td><td>1 for the first version, increased with every correction</td></tr></tbody></table></div>
+<h3>Sample</h3>
+<pre class="code" data-lang="csv"><code>period,period_start,period_end,organization_id,sub_account_id,external_reference,sub_account_name,sku,sku_description,quantity,unit,unit_price,amount,currency,report_version
+2026-10,2026-10-01,2026-10-31,org_7HQ2M,sa_3VD81Q,CUST-1042,Marrow Robotics,LF-GPU-BLAZE80,&quot;On-demand GPU, Blaze 80 GB&quot;,412.355278,gpu_hour,2.241000,924.09,USD,1
+2026-10,2026-10-01,2026-10-31,org_7HQ2M,sa_3VD81Q,CUST-1042,Marrow Robotics,LF-BLK-NVME,&quot;Block Storage, NVMe&quot;,2048.000000,gb_month,0.090000,184.32,USD,1
+2026-10,2026-10-01,2026-10-31,org_7HQ2M,sa_3VD81Q,CUST-1042,Marrow Robotics,LF-NET-EGRESS,&quot;Data transfer out to the internet&quot;,318.442000,gb,0.036000,11.46,USD,1
+2026-10,2026-10-01,2026-10-31,org_7HQ2M,sa_8KW27C,CUST-1077,Solent Vision Labs,LF-GPU-SPARK24,&quot;On-demand GPU, Spark 24 GB&quot;,1290.004722,gpu_hour,0.711000,917.19,USD,1
+2026-10,2026-10-01,2026-10-31,org_7HQ2M,sa_8KW27C,CUST-1077,Solent Vision Labs,LF-INF-EMBER48,&quot;Inference Endpoints, Ember 48 GB&quot;,744.000000,gpu_hour,1.305000,970.92,USD,1
+2026-10,2026-10-01,2026-10-31,org_7HQ2M,sa_8KW27C,CUST-1077,Solent Vision Labs,LF-OBJ-STD,&quot;Object Storage, Standard&quot;,5120.250000,gb_month,0.016200,82.95,USD,1
+2026-10,2026-10-01,2026-10-31,org_7HQ2M,sa_5PT9XN,CUST-1101,Quillon Analytics,LF-GPU-BLAZE80-X8,&quot;On-demand GPU, Blaze 80 GB, 8-GPU node&quot;,96.000000,gpu_hour,2.151000,206.50,USD,1
+2026-10,2026-10-01,2026-10-31,org_7HQ2M,,,Organisation projects,LF-GPU-SPARK24,&quot;On-demand GPU, Spark 24 GB&quot;,12.500000,gpu_hour,0.711000,8.89,USD,1</code></pre>
+<h3>Reconciliation</h3>
+<ul><li>The sum of <code>amount</code> over all rows equals the invoice <code>subtotal</code> less <code>discount</code> for the same period, before tax.</li><li>Sub-accounts deleted during the month appear with their usage until deletion.</li><li>The report has no tiering, minimums or add-on rows: every row is usage of one SKU at one unit price.</li></ul><nav class="docs-pager"><a href="invoices.html">← Invoices</a><span></span></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 29,27 3,27" fill="var(--primary)"/><polygon points="16,11 23,24 9,24" fill="var(--accent)"/></svg><span class="wordmark">Lumenforge</span></a><p>On-demand GPU compute, inference and storage for AI teams, sold directly and through partners.</p>
+<p class="small">Lumenforge Compute, Inc.<br>1660 Wynkoop Street, Suite 900, Denver, CO 80202, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/gpu-instances.html">Lumenforge GPU Instances</a></li><li><a href="../products/inference-endpoints.html">Lumenforge Inference Endpoints</a></li><li><a href="../products/block-storage.html">Lumenforge Block Storage</a></li><li><a href="../products/object-storage.html">Lumenforge Object Storage</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Lumenforge Compute, Inc.. All rights reserved.</span><span>lumenforge.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

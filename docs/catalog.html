@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog | Lumenforge</title>
+<meta name="description" content="SKUs with units and list prices.">
+<meta property="og:title" content="Catalog | Lumenforge">
+<meta property="og:description" content="SKUs with units and list prices.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#0d9488;--primary-dark:#115e59;--accent:#a3e635;--ink:#0b1220;--hero-from:#042f2e;--hero-to:#0f766e;--font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/gpu-instances.html">Nova 141 GB instances are now available in eu-north-1 <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Lumenforge home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 29,27 3,27" fill="var(--primary)"/><polygon points="16,11 23,24 9,24" fill="var(--accent)"/></svg><span class="wordmark">Lumenforge</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Talk to sales</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Lumenforge Partner API</a></p><h1>Catalog</h1><p class="lead-dark">SKUs with units and list prices.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="sub-accounts.html">Sub-accounts</a><a href="spend-limits.html">Spend limits</a><a href="catalog.html" class="active">Catalog</a><a href="usage.html">Usage</a><a href="invoices.html">Invoices</a><a href="cost-report.html">Monthly sub-account cost report</a><a class="docs-md" href="lumenforge-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>The catalog lists every SKU that can appear in usage, invoices and the cost report, with its unit and list price. There are no plans, editions or add-ons: every SKU is charged by usage. Your partner discount is applied on the invoice and is shown in <code>GET /organization</code>.</p>
+<div class="endpoint" id="get-skus">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/skus</code></div>
+<h4>List SKUs</h4>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>product</td><td>query</td><td>string</td><td>no</td><td><code>gpu_instances</code>, <code>inference_endpoints</code>, <code>block_storage</code>, <code>object_storage</code> or <code>network</code></td></tr><tr><td>region</td><td>query</td><td>string</td><td>no</td><td>Only SKUs available in a region</td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;sku&quot;: &quot;LF-GPU-BLAZE80&quot;,
+      &quot;name&quot;: &quot;On-demand GPU, Blaze 80 GB&quot;,
+      &quot;product&quot;: &quot;gpu_instances&quot;,
+      &quot;unit&quot;: &quot;gpu_hour&quot;,
+      &quot;billing_increment&quot;: &quot;second&quot;,
+      &quot;minimum_billed&quot;: &quot;60 seconds&quot;,
+      &quot;list_price&quot;: &quot;2.490000&quot;,
+      &quot;currency&quot;: &quot;USD&quot;,
+      &quot;regions&quot;: [
+        &quot;us-central-1&quot;,
+        &quot;us-east-2&quot;,
+        &quot;eu-north-1&quot;,
+        &quot;eu-west-1&quot;
+      ],
+      &quot;status&quot;: &quot;available&quot;
+    },
+    {
+      &quot;sku&quot;: &quot;LF-BLK-NVME&quot;,
+      &quot;name&quot;: &quot;Block Storage, NVMe&quot;,
+      &quot;product&quot;: &quot;block_storage&quot;,
+      &quot;unit&quot;: &quot;gb_month&quot;,
+      &quot;billing_increment&quot;: &quot;hour&quot;,
+      &quot;minimum_billed&quot;: null,
+      &quot;list_price&quot;: &quot;0.100000&quot;,
+      &quot;currency&quot;: &quot;USD&quot;,
+      &quot;regions&quot;: [
+        &quot;us-central-1&quot;,
+        &quot;us-east-2&quot;,
+        &quot;eu-north-1&quot;,
+        &quot;eu-west-1&quot;
+      ],
+      &quot;status&quot;: &quot;available&quot;
+    }
+  ],
+  &quot;next_cursor&quot;: &quot;c_2&quot;
+}</code></pre>
+</div>
+<div class="endpoint" id="get-skus-sku">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/skus/{sku}</code></div>
+<h4>Get a SKU</h4>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;sku&quot;: &quot;LF-NET-EGRESS&quot;,
+  &quot;name&quot;: &quot;Data transfer out to the internet&quot;,
+  &quot;product&quot;: &quot;network&quot;,
+  &quot;unit&quot;: &quot;gb&quot;,
+  &quot;billing_increment&quot;: &quot;byte&quot;,
+  &quot;list_price&quot;: &quot;0.040000&quot;,
+  &quot;currency&quot;: &quot;USD&quot;,
+  &quot;status&quot;: &quot;available&quot;
+}</code></pre>
+</div>
+<div class="table-wrap"><table><thead><tr><th>SKU</th><th>Unit</th><th>List price (USD)</th></tr></thead><tbody><tr><td><code>LF-GPU-SPARK24</code></td><td><code>gpu_hour</code></td><td>0.79</td></tr><tr><td><code>LF-GPU-EMBER48</code></td><td><code>gpu_hour</code></td><td>1.29</td></tr><tr><td><code>LF-GPU-BLAZE80</code></td><td><code>gpu_hour</code></td><td>2.49</td></tr><tr><td><code>LF-GPU-BLAZE80-X8</code></td><td><code>gpu_hour</code></td><td>2.39</td></tr><tr><td><code>LF-GPU-NOVA141</code></td><td><code>gpu_hour</code></td><td>3.79</td></tr><tr><td><code>LF-INF-SPARK24</code></td><td><code>gpu_hour</code></td><td>0.89</td></tr><tr><td><code>LF-INF-EMBER48</code></td><td><code>gpu_hour</code></td><td>1.45</td></tr><tr><td><code>LF-INF-BLAZE80</code></td><td><code>gpu_hour</code></td><td>2.79</td></tr><tr><td><code>LF-BLK-NVME</code></td><td><code>gb_month</code></td><td>0.10</td></tr><tr><td><code>LF-BLK-SNAP</code></td><td><code>gb_month</code></td><td>0.05</td></tr><tr><td><code>LF-OBJ-STD</code></td><td><code>gb_month</code></td><td>0.018</td></tr><tr><td><code>LF-NET-EGRESS</code></td><td><code>gb</code></td><td>0.04</td></tr></tbody></table></div>
+<p>Price changes are announced by email to organisation owners 30 days before they take effect, always on the first day of a month.</p><nav class="docs-pager"><a href="spend-limits.html">← Spend limits</a><a href="usage.html">Usage →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 29,27 3,27" fill="var(--primary)"/><polygon points="16,11 23,24 9,24" fill="var(--accent)"/></svg><span class="wordmark">Lumenforge</span></a><p>On-demand GPU compute, inference and storage for AI teams, sold directly and through partners.</p>
+<p class="small">Lumenforge Compute, Inc.<br>1660 Wynkoop Street, Suite 900, Denver, CO 80202, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/gpu-instances.html">Lumenforge GPU Instances</a></li><li><a href="../products/inference-endpoints.html">Lumenforge Inference Endpoints</a></li><li><a href="../products/block-storage.html">Lumenforge Block Storage</a></li><li><a href="../products/object-storage.html">Lumenforge Object Storage</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Lumenforge Compute, Inc.. All rights reserved.</span><span>lumenforge.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

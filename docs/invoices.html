@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices | Lumenforge</title>
+<meta name="description" content="Monthly invoices of the organisation, with totals and PDF link.">
+<meta property="og:title" content="Invoices | Lumenforge">
+<meta property="og:description" content="Monthly invoices of the organisation, with totals and PDF link.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#0d9488;--primary-dark:#115e59;--accent:#a3e635;--ink:#0b1220;--hero-from:#042f2e;--hero-to:#0f766e;--font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/gpu-instances.html">Nova 141 GB instances are now available in eu-north-1 <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Lumenforge home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 29,27 3,27" fill="var(--primary)"/><polygon points="16,11 23,24 9,24" fill="var(--accent)"/></svg><span class="wordmark">Lumenforge</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Talk to sales</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Lumenforge Partner API</a></p><h1>Invoices</h1><p class="lead-dark">Monthly invoices of the organisation, with totals and PDF link.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="sub-accounts.html">Sub-accounts</a><a href="spend-limits.html">Spend limits</a><a href="catalog.html">Catalog</a><a href="usage.html">Usage</a><a href="invoices.html" class="active">Invoices</a><a href="cost-report.html">Monthly sub-account cost report</a><a class="docs-md" href="lumenforge-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Lumenforge issues one invoice per month to the organisation on the 3rd day of the month, for the previous month&#x27;s usage, billed in arrears for actual usage. Invoices cover the organisation as a whole; they carry lines per SKU, not per sub-account.</p>
+<div class="endpoint" id="get-invoices">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/invoices</code></div>
+<h4>List invoices</h4>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>period</td><td>query</td><td>string</td><td>no</td><td><code>YYYY-MM</code></td></tr><tr><td>status</td><td>query</td><td>string</td><td>no</td><td><code>open</code>, <code>paid</code> or <code>overdue</code></td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;inv_2026_10_7HQ2M&quot;,
+      &quot;period&quot;: &quot;2026-10&quot;,
+      &quot;issue_date&quot;: &quot;2026-11-03&quot;,
+      &quot;due_date&quot;: &quot;2026-12-03&quot;,
+      &quot;status&quot;: &quot;open&quot;,
+      &quot;subtotal&quot;: &quot;52914.33&quot;,
+      &quot;discount&quot;: &quot;5291.43&quot;,
+      &quot;tax&quot;: &quot;0.00&quot;,
+      &quot;total&quot;: &quot;47622.90&quot;,
+      &quot;currency&quot;: &quot;USD&quot;,
+      &quot;pdf_url&quot;: &quot;https://console.lumenforge.example/billing/invoices/inv_2026_10_7HQ2M.pdf&quot;
+    }
+  ],
+  &quot;next_cursor&quot;: null
+}</code></pre>
+</div>
+<div class="endpoint" id="get-invoices-id">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/invoices/{id}</code></div>
+<h4>Get an invoice</h4>
+<p>Returns the invoice with its lines per SKU for the whole organisation.</p>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;inv_2026_10_7HQ2M&quot;,
+  &quot;period&quot;: &quot;2026-10&quot;,
+  &quot;status&quot;: &quot;open&quot;,
+  &quot;currency&quot;: &quot;USD&quot;,
+  &quot;lines&quot;: [
+    {
+      &quot;id&quot;: &quot;inv_line_01&quot;,
+      &quot;sku&quot;: &quot;LF-GPU-BLAZE80&quot;,
+      &quot;description&quot;: &quot;On-demand GPU, Blaze 80 GB&quot;,
+      &quot;quantity&quot;: &quot;9120.482500&quot;,
+      &quot;unit&quot;: &quot;gpu_hour&quot;,
+      &quot;list_price&quot;: &quot;2.490000&quot;,
+      &quot;amount&quot;: &quot;22710.00&quot;
+    }
+  ],
+  &quot;subtotal&quot;: &quot;52914.33&quot;,
+  &quot;discount&quot;: &quot;5291.43&quot;,
+  &quot;tax&quot;: &quot;0.00&quot;,
+  &quot;total&quot;: &quot;47622.90&quot;
+}</code></pre>
+</div>
+<div class="callout">Invoices have no sub-account lines. To bill your customers, use the monthly sub-account cost report: its total equals the invoice subtotal less discount.</div><nav class="docs-pager"><a href="usage.html">← Usage</a><a href="cost-report.html">Monthly sub-account cost report →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 29,27 3,27" fill="var(--primary)"/><polygon points="16,11 23,24 9,24" fill="var(--accent)"/></svg><span class="wordmark">Lumenforge</span></a><p>On-demand GPU compute, inference and storage for AI teams, sold directly and through partners.</p>
+<p class="small">Lumenforge Compute, Inc.<br>1660 Wynkoop Street, Suite 900, Denver, CO 80202, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/gpu-instances.html">Lumenforge GPU Instances</a></li><li><a href="../products/inference-endpoints.html">Lumenforge Inference Endpoints</a></li><li><a href="../products/block-storage.html">Lumenforge Block Storage</a></li><li><a href="../products/object-storage.html">Lumenforge Object Storage</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Lumenforge Compute, Inc.. All rights reserved.</span><span>lumenforge.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

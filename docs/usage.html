@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage | Lumenforge</title>
+<meta name="description" content="Daily usage by SKU for the whole organisation.">
+<meta property="og:title" content="Usage | Lumenforge">
+<meta property="og:description" content="Daily usage by SKU for the whole organisation.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#0d9488;--primary-dark:#115e59;--accent:#a3e635;--ink:#0b1220;--hero-from:#042f2e;--hero-to:#0f766e;--font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/gpu-instances.html">Nova 141 GB instances are now available in eu-north-1 <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Lumenforge home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 29,27 3,27" fill="var(--primary)"/><polygon points="16,11 23,24 9,24" fill="var(--accent)"/></svg><span class="wordmark">Lumenforge</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Talk to sales</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Lumenforge Partner API</a></p><h1>Usage</h1><p class="lead-dark">Daily usage by SKU for the whole organisation.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="sub-accounts.html">Sub-accounts</a><a href="spend-limits.html">Spend limits</a><a href="catalog.html">Catalog</a><a href="usage.html" class="active">Usage</a><a href="invoices.html">Invoices</a><a href="cost-report.html">Monthly sub-account cost report</a><a class="docs-md" href="lumenforge-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Usage is reported for the whole organisation, by UTC day and SKU, including the usage of every sub-account. Usage and cost are not broken down by sub-account in the API. Usage is reported at the organisation level. Per sub-account cost is available in the monthly cost report.</p>
+<p>Usage for a day is available within 6 hours after the end of the day and can change until the month is closed on the 2nd day of the following month. <code>amount</code> is calculated at your price (list price less partner discount).</p>
+<div class="endpoint" id="get-usage">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/usage</code></div>
+<h4>Get organisation usage</h4>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>start_date</td><td>query</td><td>string</td><td>yes</td><td>First day, <code>YYYY-MM-DD</code></td></tr><tr><td>end_date</td><td>query</td><td>string</td><td>yes</td><td>Last day, inclusive; at most 93 days after <code>start_date</code></td></tr><tr><td>sku</td><td>query</td><td>string</td><td>no</td><td>One SKU</td></tr><tr><td>granularity</td><td>query</td><td>string</td><td>no</td><td><code>day</code> (default) or <code>month</code></td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;organization_id&quot;: &quot;org_7HQ2M&quot;,
+  &quot;currency&quot;: &quot;USD&quot;,
+  &quot;granularity&quot;: &quot;day&quot;,
+  &quot;data&quot;: [
+    {
+      &quot;date&quot;: &quot;2026-11-02&quot;,
+      &quot;sku&quot;: &quot;LF-GPU-BLAZE80&quot;,
+      &quot;quantity&quot;: &quot;38.416667&quot;,
+      &quot;unit&quot;: &quot;gpu_hour&quot;,
+      &quot;unit_price&quot;: &quot;2.241000&quot;,
+      &quot;amount&quot;: &quot;86.09&quot;,
+      &quot;final&quot;: false
+    },
+    {
+      &quot;date&quot;: &quot;2026-11-02&quot;,
+      &quot;sku&quot;: &quot;LF-OBJ-STD&quot;,
+      &quot;quantity&quot;: &quot;171.341000&quot;,
+      &quot;unit&quot;: &quot;gb_month&quot;,
+      &quot;unit_price&quot;: &quot;0.016200&quot;,
+      &quot;amount&quot;: &quot;2.78&quot;,
+      &quot;final&quot;: false
+    }
+  ],
+  &quot;next_cursor&quot;: null
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>400</td><td>unsupported_filter</td><td>A <code>sub_account_id</code> or <code>project</code> filter was sent; usage is reported at the organisation level only</td></tr><tr><td>400</td><td>range_too_long</td><td>More than 93 days requested</td></tr></tbody></table></div>
+</div><nav class="docs-pager"><a href="catalog.html">← Catalog</a><a href="invoices.html">Invoices →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 29,27 3,27" fill="var(--primary)"/><polygon points="16,11 23,24 9,24" fill="var(--accent)"/></svg><span class="wordmark">Lumenforge</span></a><p>On-demand GPU compute, inference and storage for AI teams, sold directly and through partners.</p>
+<p class="small">Lumenforge Compute, Inc.<br>1660 Wynkoop Street, Suite 900, Denver, CO 80202, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/gpu-instances.html">Lumenforge GPU Instances</a></li><li><a href="../products/inference-endpoints.html">Lumenforge Inference Endpoints</a></li><li><a href="../products/block-storage.html">Lumenforge Block Storage</a></li><li><a href="../products/object-storage.html">Lumenforge Object Storage</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Lumenforge Compute, Inc.. All rights reserved.</span><span>lumenforge.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

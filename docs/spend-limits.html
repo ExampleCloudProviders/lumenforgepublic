@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spend limits | Lumenforge</title>
+<meta name="description" content="Optional monthly spend limit per sub-account.">
+<meta property="og:title" content="Spend limits | Lumenforge">
+<meta property="og:description" content="Optional monthly spend limit per sub-account.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#0d9488;--primary-dark:#115e59;--accent:#a3e635;--ink:#0b1220;--hero-from:#042f2e;--hero-to:#0f766e;--font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/gpu-instances.html">Nova 141 GB instances are now available in eu-north-1 <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Lumenforge home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 29,27 3,27" fill="var(--primary)"/><polygon points="16,11 23,24 9,24" fill="var(--accent)"/></svg><span class="wordmark">Lumenforge</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Talk to sales</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Lumenforge Partner API</a></p><h1>Spend limits</h1><p class="lead-dark">Optional monthly spend limit per sub-account.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="sub-accounts.html">Sub-accounts</a><a href="spend-limits.html" class="active">Spend limits</a><a href="catalog.html">Catalog</a><a href="usage.html">Usage</a><a href="invoices.html">Invoices</a><a href="cost-report.html">Monthly sub-account cost report</a><a class="docs-md" href="lumenforge-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>A spend limit caps the estimated monthly charges of a sub-account at list price less your partner discount. Lumenforge evaluates it hourly. Owners of the organisation and of the sub-account are emailed at 80% and 100% of the limit. The current spend of a sub-account is not returned by the API.</p>
+<div class="table-wrap"><table><thead><tr><th>Action</th><th>When the limit is reached</th></tr></thead><tbody><tr><td><code>notify</code></td><td>Email only</td></tr><tr><td><code>block_launches</code></td><td>Status becomes <code>limited</code>; new instances, replicas and volumes cannot be created; running resources keep running</td></tr><tr><td><code>stop_compute</code></td><td>Status becomes <code>limited</code> and running instances and endpoint replicas are stopped; storage is kept</td></tr></tbody></table></div>
+<div class="endpoint" id="put-sub-accounts-id-spend-limit">
+<div class="endpoint-head"><span class="method method-put">PUT</span><code class="path">/sub-accounts/{id}/spend-limit</code></div>
+<h4>Set the spend limit</h4>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>monthly_amount</td><td>string</td><td>yes</td><td>Decimal amount in the organisation currency</td></tr><tr><td>action</td><td>string</td><td>yes</td><td><code>notify</code>, <code>block_launches</code> or <code>stop_compute</code></td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;monthly_amount&quot;: &quot;5000.00&quot;,
+  &quot;action&quot;: &quot;block_launches&quot;
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;sub_account_id&quot;: &quot;sa_3VD81Q&quot;,
+  &quot;monthly_amount&quot;: &quot;5000.00&quot;,
+  &quot;currency&quot;: &quot;USD&quot;,
+  &quot;action&quot;: &quot;block_launches&quot;,
+  &quot;resets_on&quot;: &quot;2026-12-01&quot;
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>400</td><td>invalid_amount</td><td>Amount must be greater than zero</td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="delete-sub-accounts-id-spend-limit">
+<div class="endpoint-head"><span class="method method-delete">DELETE</span><code class="path">/sub-accounts/{id}/spend-limit</code></div>
+<h4>Remove the spend limit</h4>
+<p>Removes the limit; a <code>limited</code> sub-account becomes <code>active</code> again.</p>
+</div><nav class="docs-pager"><a href="sub-accounts.html">← Sub-accounts</a><a href="catalog.html">Catalog →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 29,27 3,27" fill="var(--primary)"/><polygon points="16,11 23,24 9,24" fill="var(--accent)"/></svg><span class="wordmark">Lumenforge</span></a><p>On-demand GPU compute, inference and storage for AI teams, sold directly and through partners.</p>
+<p class="small">Lumenforge Compute, Inc.<br>1660 Wynkoop Street, Suite 900, Denver, CO 80202, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/gpu-instances.html">Lumenforge GPU Instances</a></li><li><a href="../products/inference-endpoints.html">Lumenforge Inference Endpoints</a></li><li><a href="../products/block-storage.html">Lumenforge Block Storage</a></li><li><a href="../products/object-storage.html">Lumenforge Object Storage</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Lumenforge Compute, Inc.. All rights reserved.</span><span>lumenforge.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

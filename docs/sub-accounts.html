@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sub-accounts | Lumenforge</title>
+<meta name="description" content="Create, get, list by external reference and delete sub-accounts, and invite users.">
+<meta property="og:title" content="Sub-accounts | Lumenforge">
+<meta property="og:description" content="Create, get, list by external reference and delete sub-accounts, and invite users.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#0d9488;--primary-dark:#115e59;--accent:#a3e635;--ink:#0b1220;--hero-from:#042f2e;--hero-to:#0f766e;--font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/gpu-instances.html">Nova 141 GB instances are now available in eu-north-1 <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Lumenforge home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 29,27 3,27" fill="var(--primary)"/><polygon points="16,11 23,24 9,24" fill="var(--accent)"/></svg><span class="wordmark">Lumenforge</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Talk to sales</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Lumenforge Partner API</a></p><h1>Sub-accounts</h1><p class="lead-dark">Create, get, list by external reference and delete sub-accounts, and invite users.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="sub-accounts.html" class="active">Sub-accounts</a><a href="spend-limits.html">Spend limits</a><a href="catalog.html">Catalog</a><a href="usage.html">Usage</a><a href="invoices.html">Invoices</a><a href="cost-report.html">Monthly sub-account cost report</a><a class="docs-md" href="lumenforge-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>A sub-account is an isolated account under your organisation, with its own users, projects, resources and spend limit. Create one sub-account per end customer and store your own customer ID in <code>external_reference</code>. Sub-accounts are single level: a sub-account cannot have sub-accounts, and there is no reseller level below the partner.</p>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td><code>active</code></td><td>Users can sign in and launch resources</td></tr><tr><td><code>limited</code></td><td>The spend limit was reached; new launches are blocked, running resources keep running</td></tr><tr><td><code>deleting</code></td><td>Deletion in progress</td></tr></tbody></table></div>
+<div class="endpoint" id="post-sub-accounts">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/sub-accounts</code></div>
+<h4>Create a sub-account</h4>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>name</td><td>string</td><td>yes</td><td>Display name, usually the customer&#x27;s company name</td></tr><tr><td>external_reference</td><td>string</td><td>no</td><td>Your customer ID, up to 64 characters, unique in the organisation</td></tr><tr><td>owner_email</td><td>string</td><td>yes</td><td>The customer&#x27;s first user; receives an invite as sub-account owner</td></tr><tr><td>regions</td><td>array</td><td>no</td><td>Regions the sub-account may use; default is all</td></tr><tr><td>spend_limit</td><td>object</td><td>no</td><td><code>monthly_amount</code> and <code>action</code> (see Spend limits)</td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;name&quot;: &quot;Marrow Robotics&quot;,
+  &quot;external_reference&quot;: &quot;CUST-1042&quot;,
+  &quot;owner_email&quot;: &quot;ops@marrowrobotics.example&quot;,
+  &quot;regions&quot;: [
+    &quot;us-central-1&quot;,
+    &quot;us-east-2&quot;
+  ]
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;sa_3VD81Q&quot;,
+  &quot;name&quot;: &quot;Marrow Robotics&quot;,
+  &quot;external_reference&quot;: &quot;CUST-1042&quot;,
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;regions&quot;: [
+    &quot;us-central-1&quot;,
+    &quot;us-east-2&quot;
+  ],
+  &quot;spend_limit&quot;: null,
+  &quot;owner_invitation&quot;: {
+    &quot;email&quot;: &quot;ops@marrowrobotics.example&quot;,
+    &quot;status&quot;: &quot;sent&quot;,
+    &quot;expires_at&quot;: &quot;2026-11-10T09:30:00Z&quot;
+  },
+  &quot;console_url&quot;: &quot;https://console.lumenforge.example/s/sa_3VD81Q&quot;,
+  &quot;created_at&quot;: &quot;2026-11-03T09:30:00Z&quot;
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>409</td><td>external_reference_exists</td><td>A sub-account with this reference exists; its <code>id</code> is in the error</td></tr><tr><td>400</td><td>invalid_region</td><td>Unknown region</td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="get-sub-accounts-id">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/sub-accounts/{id}</code></div>
+<h4>Get a sub-account</h4>
+<p>Returns the sub-account, its status, regions and spend limit. Usage and cost are not returned.</p>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;sa_3VD81Q&quot;,
+  &quot;name&quot;: &quot;Marrow Robotics&quot;,
+  &quot;external_reference&quot;: &quot;CUST-1042&quot;,
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;regions&quot;: [
+    &quot;us-central-1&quot;,
+    &quot;us-east-2&quot;
+  ],
+  &quot;spend_limit&quot;: {
+    &quot;monthly_amount&quot;: &quot;5000.00&quot;,
+    &quot;action&quot;: &quot;block_launches&quot;
+  },
+  &quot;users&quot;: 6,
+  &quot;created_at&quot;: &quot;2026-11-03T09:30:00Z&quot;
+}</code></pre>
+</div>
+<div class="endpoint" id="get-sub-accounts">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/sub-accounts</code></div>
+<h4>List sub-accounts</h4>
+<p>Find a sub-account by your reference before creating it.</p>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>external_reference</td><td>query</td><td>string</td><td>no</td><td>Exact match on your reference</td></tr><tr><td>status</td><td>query</td><td>string</td><td>no</td><td>Filter by status</td></tr><tr><td>limit</td><td>query</td><td>integer</td><td>no</td><td>Page size, max 100</td></tr><tr><td>cursor</td><td>query</td><td>string</td><td>no</td><td>Cursor from the previous page</td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;sa_3VD81Q&quot;,
+      &quot;name&quot;: &quot;Marrow Robotics&quot;,
+      &quot;external_reference&quot;: &quot;CUST-1042&quot;,
+      &quot;status&quot;: &quot;active&quot;
+    }
+  ],
+  &quot;next_cursor&quot;: null
+}</code></pre>
+</div>
+<div class="endpoint" id="patch-sub-accounts-id">
+<div class="endpoint-head"><span class="method method-patch">PATCH</span><code class="path">/sub-accounts/{id}</code></div>
+<h4>Update a sub-account</h4>
+<p>Changes <code>name</code>, <code>external_reference</code> or <code>regions</code>.</p>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>name</td><td>string</td><td>no</td><td>Display name</td></tr><tr><td>external_reference</td><td>string</td><td>no</td><td>Your customer ID</td></tr><tr><td>regions</td><td>array</td><td>no</td><td>Allowed regions</td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="post-sub-accounts-id-invitations">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/sub-accounts/{id}/invitations</code></div>
+<h4>Invite a user</h4>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>email</td><td>string</td><td>yes</td><td>User&#x27;s email</td></tr><tr><td>role</td><td>string</td><td>yes</td><td><code>owner</code>, <code>member</code> or <code>viewer</code></td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;email&quot;: &quot;ml-lead@marrowrobotics.example&quot;,
+  &quot;role&quot;: &quot;member&quot;
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;email&quot;: &quot;ml-lead@marrowrobotics.example&quot;,
+  &quot;role&quot;: &quot;member&quot;,
+  &quot;status&quot;: &quot;sent&quot;,
+  &quot;expires_at&quot;: &quot;2026-11-10T10:02:00Z&quot;
+}</code></pre>
+</div>
+<div class="endpoint" id="delete-sub-accounts-id">
+<div class="endpoint-head"><span class="method method-delete">DELETE</span><code class="path">/sub-accounts/{id}</code></div>
+<h4>Delete a sub-account</h4>
+<p>Deletes a sub-account with no running instances or endpoints. Volumes, snapshots and buckets are deleted with it after 72 hours. Usage until deletion appears in the organisation&#x27;s usage and in the cost report of that month.</p>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>force</td><td>query</td><td>boolean</td><td>no</td><td><code>true</code> stops and deletes running resources first</td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;sa_3VD81Q&quot;,
+  &quot;status&quot;: &quot;deleting&quot;
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>409</td><td>resources_running</td><td>Instances or endpoints are running; stop them or use <code>force=true</code></td></tr></tbody></table></div>
+</div>
+<div class="callout">The API cannot launch, stop or resize instances, endpoints or volumes in a sub-account. Those are created by the sub-account&#x27;s users in the console or with the <code>lf</code> tool.</div><nav class="docs-pager"><a href="authentication.html">← Authentication</a><a href="spend-limits.html">Spend limits →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 29,27 3,27" fill="var(--primary)"/><polygon points="16,11 23,24 9,24" fill="var(--accent)"/></svg><span class="wordmark">Lumenforge</span></a><p>On-demand GPU compute, inference and storage for AI teams, sold directly and through partners.</p>
+<p class="small">Lumenforge Compute, Inc.<br>1660 Wynkoop Street, Suite 900, Denver, CO 80202, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/gpu-instances.html">Lumenforge GPU Instances</a></li><li><a href="../products/inference-endpoints.html">Lumenforge Inference Endpoints</a></li><li><a href="../products/block-storage.html">Lumenforge Block Storage</a></li><li><a href="../products/object-storage.html">Lumenforge Object Storage</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Lumenforge Compute, Inc.. All rights reserved.</span><span>lumenforge.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

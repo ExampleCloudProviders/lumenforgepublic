@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started | Lumenforge</title>
+<meta name="description" content="Environments, the sandbox project, conventions, pagination and errors.">
+<meta property="og:title" content="Getting started | Lumenforge">
+<meta property="og:description" content="Environments, the sandbox project, conventions, pagination and errors.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#0d9488;--primary-dark:#115e59;--accent:#a3e635;--ink:#0b1220;--hero-from:#042f2e;--hero-to:#0f766e;--font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/gpu-instances.html">Nova 141 GB instances are now available in eu-north-1 <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Lumenforge home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 29,27 3,27" fill="var(--primary)"/><polygon points="16,11 23,24 9,24" fill="var(--accent)"/></svg><span class="wordmark">Lumenforge</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Talk to sales</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Lumenforge Partner API</a></p><h1>Getting started</h1><p class="lead-dark">Environments, the sandbox project, conventions, pagination and errors.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner API reference</p><a href="index.html">Overview</a><a href="getting-started.html" class="active">Getting started</a><a href="authentication.html">Authentication</a><a href="sub-accounts.html">Sub-accounts</a><a href="spend-limits.html">Spend limits</a><a href="catalog.html">Catalog</a><a href="usage.html">Usage</a><a href="invoices.html">Invoices</a><a href="cost-report.html">Monthly sub-account cost report</a><a class="docs-md" href="lumenforge-api.md">Download as Markdown</a></aside><article class="docs-content prose"><h3>Sandbox project</h3>
+<p>Every organisation has a sandbox project. Sandbox API keys only work against the sandbox base URL. Sub-accounts created there are test sub-accounts that cannot launch real resources; the sandbox generates simulated daily usage for each of them so you can test usage and invoice calls. Sandbox data is reset on the first day of each month.</p>
+<h3>Conventions</h3>
+<ul><li>JSON over HTTPS, UTF-8. Dates are ISO 8601; days are UTC calendar days.</li><li>Identifiers are prefixed by type: <code>org_</code>, <code>sa_</code>, <code>inv_</code>, <code>inv_line_</code>.</li><li>Lists are paginated with <code>limit</code> (max 100, default 25) and <code>cursor</code>; responses hold <code>next_cursor</code>, <code>null</code> on the last page.</li><li>Money is returned as decimal strings in the organisation currency, for example <code>&quot;2.241000&quot;</code>.</li><li>Send an <code>Idempotency-Key</code> header on <code>POST</code> requests; a retry with the same key within 24 hours returns the first result.</li><li>Rate limit: 300 requests per minute per API key. Above it the API returns <code>429</code> with <code>Retry-After</code>.</li></ul>
+<h3>Errors</h3>
+<pre class="code" data-lang="json"><code>{
+  &quot;error&quot;: {
+    &quot;type&quot;: &quot;invalid_request&quot;,
+    &quot;code&quot;: &quot;unsupported_filter&quot;,
+    &quot;message&quot;: &quot;Usage cannot be filtered by sub_account_id. Usage is reported at the organisation level.&quot;,
+    &quot;request_id&quot;: &quot;req_6TQ2YV&quot;
+  }
+}</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>400</td><td>Invalid request or unsupported parameter</td></tr><tr><td>401</td><td>Missing, expired or revoked API key</td></tr><tr><td>403</td><td>The key lacks the required scope, or is a sandbox key used in production</td></tr><tr><td>404</td><td>Not found</td></tr><tr><td>409</td><td>Conflict with the current state</td></tr><tr><td>429</td><td>Rate limit exceeded</td></tr><tr><td>500</td><td>Internal error; retry with backoff and quote <code>request_id</code> to support</td></tr></tbody></table></div><nav class="docs-pager"><a href="index.html">← Overview</a><a href="authentication.html">Authentication →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 29,27 3,27" fill="var(--primary)"/><polygon points="16,11 23,24 9,24" fill="var(--accent)"/></svg><span class="wordmark">Lumenforge</span></a><p>On-demand GPU compute, inference and storage for AI teams, sold directly and through partners.</p>
+<p class="small">Lumenforge Compute, Inc.<br>1660 Wynkoop Street, Suite 900, Denver, CO 80202, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/gpu-instances.html">Lumenforge GPU Instances</a></li><li><a href="../products/inference-endpoints.html">Lumenforge Inference Endpoints</a></li><li><a href="../products/block-storage.html">Lumenforge Block Storage</a></li><li><a href="../products/object-storage.html">Lumenforge Object Storage</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Lumenforge Compute, Inc.. All rights reserved.</span><span>lumenforge.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
